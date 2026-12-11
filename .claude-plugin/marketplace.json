@@ -1,0 +1,11 @@
+{
+  "name": "tech-english-coach",
+  "owner": { "name": "ohmaseclaro", "url": "https://github.com/ohmaseclaro" },
+  "plugins": [
+    {
+      "name": "tech-english-coach",
+      "source": "./",
+      "description": "Coaches your technical English on every prompt: a small card with a 0-100 score, the corrected version, the main mistakes and a tip."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "tech-english-coach",
+  "description": "Coaches your technical English on every prompt: a small card with a 0-100 score, the corrected version, the main mistakes and a tip.",
+  "author": { "name": "ohmaseclaro", "url": "https://github.com/ohmaseclaro" },
+  "homepage": "https://github.com/ohmaseclaro/tech-english-coach",
+  "repository": "https://github.com/ohmaseclaro/tech-english-coach",
+  "license": "MIT",
+  "keywords": ["english", "language-learning", "writing", "prompts", "coach"],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "mode": {
+      "type": "string",
+      "title": "Card",
+      "description": "ui: a card under each message you send, graded by a side model. text: Claude prints the card at the start of its reply. off: no card.",
+      "default": "ui",
+      "options": ["ui", "text", "off"]
+    },
+    "language": {
+      "type": "string",
+      "title": "Target language",
+      "description": "The language you are practising. Prompts written in another language get a version in this one.",
+      "default": "English"
+    },
+    "model": {
+      "type": "string",
+      "title": "Grading model",
+      "description": "Model alias or id that grades each prompt in ui mode.",
+      "default": "haiku"
+    }
+  }
+}

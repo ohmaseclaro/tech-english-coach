@@ -5,7 +5,7 @@ import { execFile } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { promisify } from 'node:util'
-import { SCHEMA, cardText, graderPrompt, prose, skipReason, toCard } from '../hooks/core.mjs'
+import { cardText, graderPrompt, prose, skipReason, toCard } from '../hooks/core.mjs'
 
 const run = promisify(execFile)
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -21,7 +21,6 @@ async function grade(text) {
     ...base,
     '--tools', '',
     '--system-prompt', system,
-    '--json-schema', JSON.stringify(SCHEMA),
     '--output-format', 'json',
     '--settings', '{"disableAllHooks":true}',
     '--no-session-persistence',
@@ -30,7 +29,7 @@ async function grade(text) {
   child.child.stdin.end(`${rules}\n\n${prompt}`)
   const { stdout } = await child
   const out = JSON.parse(stdout)
-  return toCard(out.structured_output ?? out.result, message)
+  return toCard(out.result, message)
 }
 
 async function check(c) {
