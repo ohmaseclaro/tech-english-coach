@@ -43,7 +43,7 @@ speakers). The target language is configurable.
 The card is drawn under your message by the plugin, graded by a small side
 model (Haiku by default). Claude's own reply and context are untouched.
 
-Options, set when installing or later from `/plugin`:
+Options, from `/plugin configure tech-english-coach@tech-english-coach` (the defaults below apply until you set them):
 
 | Option | Default | What it does |
 |---|---|---|
